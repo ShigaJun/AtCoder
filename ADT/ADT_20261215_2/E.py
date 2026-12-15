@@ -1,14 +1,12 @@
-from collections import Counter
+from collections import defaultdict
 
 N = int(input())
-S = [input() for _ in range(N)]
-c = Counter(S)
-c2 = c.copy()
+d = defaultdict(int)
 
-for i in range(N):
-    if c[S[i]] - c2[S[i]] == 0:
-        print(S[i])
+for _ in range(N):
+    S = input()
+    d[S] +=1
+    if d[S] == 1:
+        print(S)
     else:
-        print(S[i] + '(' + str(c[S[i]] - c2[S[i]]) + ')')
-        
-    c2[S[i]] -= 1
+        print(S + "(" + str(d[S] - 1) + ")")
