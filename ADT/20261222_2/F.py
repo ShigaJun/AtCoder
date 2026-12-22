@@ -21,13 +21,15 @@ ans = "No"
 for i in range(len(lh)):
     A2 = []
     for x in range(H[0]):
-        if i not in lh:
+        if x not in lh[i]:
             A2.append(A[x])
+    A2 = [list(z) for z in zip(*A2)]
     for j in range(len(lw)):
-        A2 = list(zip(*A2))
-        for y in lw[j]:
-                A2.pop(y)
-        A2 = list(zip(*A2))
-        if A2 == B:
+        A3 = []
+        for y in range(W[0]):
+            if y not in lw[j]:
+                A3.append(A2[y])
+        A3 = [list(z) for z in zip(*A3)]
+        if A3 == B:
             ans = "Yes"
 print(ans)
